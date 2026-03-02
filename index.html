@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes — Premium Pet Boarding</title>
+    <meta name="keywords" content="Loving Homes, Pet Grooming, pet care, pet spa, dog grooming, pet cuddling">
+    <link rel="icon" type="image/png" href="Image/20Favicons.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ─── RESET & BASE ─────────────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --teal:       #5483B3;
+            --teal-light: #7DA0CA;
+            --teal-pale:  #C1E8FF;
+            --teal-dark:  #052659;
+            --navy:       #021024;
+            --navy-mid:   #052659;
+            --navy-soft:  #0a3572;
+            --off-white:  #eef5fc;
+            --warm-gray:  #dceeff;
+            --text:       #021024;
+            --text-muted: #5483B3;
+            --gold:       #7DA0CA;
+            --radius-sm:  8px;
+            --radius-md:  16px;
+            --radius-lg:  28px;
+            --radius-xl:  40px;
+            --shadow-sm:  0 2px 8px rgba(2,16,36,.08);
+            --shadow-md:  0 8px 30px rgba(2,16,36,.14);
+            --shadow-lg:  0 20px 60px rgba(2,16,36,.2);
+            --transition: .35s cubic-bezier(.4,0,.2,1);
+        }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--off-white);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+        img { display: block; max-width: 100%; }
+
+        a { transition: var(--transition); }
+
+        /* ─── SCROLLBAR ────────────────────────────────────────────────── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--warm-gray); }
+        ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 99px; }
+
+        /* ─── UTILITY ──────────────────────────────────────────────────── */
+        .container { width: min(100% - 2.5rem, 1240px); margin-inline: auto; }
+        .section    { padding: 100px 0; }
+        .tag-pill {
+            display: inline-block;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--teal);
+            background: var(--teal-pale);
+            padding: 5px 14px;
+            border-radius: 99px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 520px;
+        }
+
+        /* ─── NAVIGATION ───────────────────────────────────────────────── */
+        nav {
+            background: rgba(10,22,40,.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            height: 82px;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .nav-container {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: min(100% - 2.5rem, 1240px);
+            margin-inline: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 14px rgba(5,38,89,.4);
+        }
+
+        .logo-icon svg { width: 22px; height: 22px; fill: white; }
+
+        .logo-name {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -.01em;
+        }
+
+        .menu-links { display: none; align-items: center; gap: 6px; }
+
+        .menu-links a {
+            color: rgba(255,255,255,.75);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+        }
+
+        .menu-links a:hover { color: white; background: rgba(255,255,255,.08); }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--teal-light), var(--teal-dark)) !important;
+            color: white !important;
+            padding: 9px 22px !important;
+            border-radius: 99px !important;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 14px rgba(5,38,89,.35);
+        }
+
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(5,38,89,.45) !important; background: rgba(0,0,0,0) !important; }
+
+        .dark-toggle {
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.15);
+            color: white;
+            padding: 7px 16px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-size: .82rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .dark-toggle:hover { background: rgba(255,255,255,.16); }
+
+        /* Mobile nav */
+        .mobile-controls { display: flex; align-items: center; gap: 10px; }
+        #menu-toggle { display: none; }
+
+        .mobile-hamburger {
+            color: white;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        .mobile-hamburger:hover { background: rgba(255,255,255,.1); }
+
+        .mobile-menu-list {
+            display: none;
+            flex-direction: column;
+            background: var(--navy-mid);
+            padding: 20px 24px;
+            position: absolute;
+            top: 82px;
+            width: 100%;
+            left: 0;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            gap: 4px;
+        }
+
+        .mobile-menu-list a {
+            color: rgba(255,255,255,.8);
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+        }
+
+        .mobile-menu-list a:hover { background: rgba(255,255,255,.08); color: white; }
+
+        #menu-toggle:checked ~ .mobile-menu-list { display: flex; }
+
+        @media (min-width: 768px) {
+            .menu-links { display: flex; }
+            .mobile-controls { display: none; }
+        }
+
+        /* ─── HERO ─────────────────────────────────────────────────────── */
+        .hero {
+            min-height: 100svh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--navy);
+        }
+
+        .hero-image {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: .45;
+            transform: scale(1.04);
+            transition: transform 8s ease;
+        }
+
+        .hero:hover .hero-image { transform: scale(1); }
+
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(2,16,36,.85) 0%, rgba(2,16,36,.35) 60%, transparent 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: min(100% - 2.5rem, 780px);
+            margin-inline: auto;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--teal-light);
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            width: 28px; height: 1px;
+            background: var(--teal-light);
+            opacity: .7;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 5rem);
+            color: white;
+            margin-bottom: 22px;
+            font-weight: 700;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--teal-light), #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,.7);
+            max-width: 500px;
+            margin: 0 auto 38px;
+        }
+
+        .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+            color: white;
+            padding: 15px 34px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 8px 28px rgba(5,38,89,.4);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 38px rgba(5,38,89,.5); }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid rgba(255,255,255,.35);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+        }
+
+        .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); transform: translateY(-2px); }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+            color: white;
+        }
+
+        .hero-stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--teal-light);
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: .78rem;
+            color: rgba(255,255,255,.55);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .hero-divider {
+            width: 1px;
+            background: rgba(255,255,255,.15);
+            align-self: stretch;
+        }
+
+        /* ─── ABOUT ────────────────────────────────────────────────────── */
+        .about-section {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; gap: 48px; }
+        }
+
+        .about-image-wrap {
+            position: relative;
+        }
+
+        .about-image-wrap img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+            color: white;
+            padding: 18px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 12px 40px rgba(5,38,89,.4);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .about-badge span {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: .72rem;
+            font-weight: 500;
+            opacity: .8;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            margin-top: 4px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.02rem;
+        }
+
+        .about-quote {
+            border-left: 3px solid var(--teal-light);
+            padding: 18px 24px;
+            background: var(--warm-gray);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 28px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--teal-dark);
+            font-style: italic;
+        }
+
+        .about-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .about-feat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--teal-dark);
+        }
+
+        .about-feat::before {
+            content: '✓';
+            width: 22px; height: 22px;
+            background: var(--teal-pale);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: .75rem;
+            color: var(--teal);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ─── FACILITIES ───────────────────────────────────────────────── */
+        .facilities-section { background: var(--warm-gray); }
+
+        .facilities-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 52px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 28px;
+        }
+
+        .fac-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fac-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .fac-card-img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        .fac-card:hover .fac-card-img { transform: scale(1.06); }
+
+        .fac-card-img-wrap { overflow: hidden; }
+
+        .fac-card-body {
+            padding: 22px 24px 26px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fac-card-body h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .fac-card-body p {
+            font-size: .9rem;
+            color: var(--text-muted);
+            flex-grow: 1;
+            margin-bottom: 18px;
+        }
+
+        .btn-outline {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            border: 1.5px solid var(--teal-light);
+            color: var(--teal);
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .88rem;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--teal);
+            color: white;
+            border-color: var(--teal);
+        }
+
+        /* ─── PRODUCTS ─────────────────────────────────────────────────── */
+        .products-section { background: white; }
+
+        .products-header {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .products-header .section-sub { margin-inline: auto; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        .prod-card {
+            background: var(--warm-gray);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1.5px solid transparent;
+        }
+
+        .prod-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--teal-pale);
+            box-shadow: var(--shadow-md);
+        }
+
+        .prod-card-img-wrap { overflow: hidden; }
+
+        .prod-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .prod-card:hover img { transform: scale(1.07); }
+
+        .prod-card-body {
+            padding: 18px 18px 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .prod-card-body h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .prod-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .btn-cart {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+            color: white;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .9rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cart:hover { opacity: .88; transform: translateY(-2px); }
+
+        /* ─── PACKAGES ─────────────────────────────────────────────────── */
+        .packages-section { background: var(--navy); position: relative; overflow: hidden; }
+
+        .packages-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237DA0CA' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .packages-header { text-align: center; margin-bottom: 58px; position: relative; }
+        .packages-header .section-title { color: white; }
+        .packages-header .section-sub { color: rgba(255,255,255,.55); margin-inline: auto; }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 28px;
+            position: relative;
+        }
+
+        .pkg-card {
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(8px);
+        }
+
+        .pkg-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,.08);
+            border-color: rgba(20,184,166,.4);
+        }
+
+        .pkg-card.popular {
+            border-color: var(--teal-light);
+            background: rgba(20,184,166,.06);
+        }
+
+        .pkg-popular-tag {
+            background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .pkg-card-img-wrap { overflow: hidden; }
+        .pkg-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+        .pkg-card:hover img { transform: scale(1.06); }
+
+        .pkg-card-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pkg-card-body h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+        }
+
+        .pkg-card-body p { color: rgba(255,255,255,.55); font-size: .9rem; margin-bottom: 10px; }
+
+        .pkg-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--teal-light);
+            font-weight: 700;
+            margin: 10px 0 20px;
+        }
+
+        .pkg-price small {
+            font-family: 'Inter', sans-serif;
+            font-size: .8rem;
+            color: rgba(255,255,255,.4);
+            font-weight: 400;
+        }
+
+        .pkg-list {
+            list-style: none;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .pkg-list li {
+            color: rgba(255,255,255,.72);
+            font-size: .9rem;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pkg-list li::before {
+            content: '→';
+            color: var(--teal-light);
+            font-size: .8rem;
+            flex-shrink: 0;
+        }
+
+        .btn-order {
+            display: block;
+            text-align: center;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+            color: white;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 18px rgba(5,38,89,.3);
+        }
+
+        .btn-order:hover { opacity: .88; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(5,38,89,.45); }
+
+        /* ─── CONTACT SECTION ──────────────────────────────────────────── */
+        .contact-section {
+            background: linear-gradient(135deg, #052659 0%, #021024 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            top: -200px; right: -200px;
+            background: radial-gradient(circle, rgba(125,160,202,.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact-inner {
+            max-width: 640px;
+            margin-inline: auto;
+            position: relative;
+            text-align: center;
+        }
+
+        .contact-inner .section-title { color: white; }
+        .contact-inner .section-sub { color: rgba(255,255,255,.6); margin-inline: auto; margin-bottom: 44px; }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            text-align: left;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            color: rgba(255,255,255,.7);
+            font-size: .83rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid rgba(255,255,255,.15);
+            background: rgba(255,255,255,.08);
+            color: white;
+            font-size: .98rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input::placeholder { color: rgba(255,255,255,.3); }
+
+        .form-input:focus {
+            border-color: var(--teal-light);
+            background: rgba(255,255,255,.12);
+            box-shadow: 0 0 0 3px rgba(20,184,166,.2);
+        }
+
+        .form-input.textarea { height: 110px; resize: vertical; border-radius: var(--radius-md); }
+
+        .form-submit {
+            background: white;
+            color: var(--teal-dark);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            align-self: center;
+            margin-top: 8px;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px rgba(0,0,0,.2);
+        }
+
+        .form-submit:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,.3); }
+
+        /* ─── FOOTER ───────────────────────────────────────────────────── */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,.65);
+            padding: 60px 0 36px;
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 52px;
+        }
+
+        @media (max-width: 780px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+        }
+
+        .footer-brand .logo-name { color: white; font-size: 1.5rem; margin-top: 14px; display: block; margin-bottom: 12px; }
+
+        .footer-brand p { font-size: .9rem; line-height: 1.7; max-width: 280px; }
+
+        .footer-col h4 {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .footer-contact-item img {
+            width: 34px; height: 34px;
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,.07);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-item p { font-size: .9rem; }
+
+        .social-row { display: flex; gap: 12px; margin-top: 8px; }
+
+        .social-row img {
+            width: 38px; height: 38px;
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,.07);
+            object-fit: cover;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .social-row img:hover { transform: translateY(-3px); background: rgba(20,184,166,.25); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.07);
+            padding-top: 28px;
+            text-align: center;
+            font-size: .83rem;
+            color: rgba(255,255,255,.3);
+        }
+
+        /* ─── DARK MODE ────────────────────────────────────────────────── */
+        .dark-mode { background-color: #0d1117; color: #e5e7eb; }
+        .dark-mode .about-section,
+        .dark-mode .products-section { background: #111827; }
+        .dark-mode .facilities-section { background: #0d1117; }
+        .dark-mode .fac-card,
+        .dark-mode .prod-card,
+        .dark-mode .about-quote { background: #1f2937; color: #e5e7eb; }
+        .dark-mode .prod-card { background: #1f2937; }
+        .dark-mode .form-input { background: #374151; color: white; border-color: #4b5563; }
+        .dark-mode h2.section-title,
+        .dark-mode h3 { color: #f3f4f6; }
+        .dark-mode .section-sub,
+        .dark-mode .fac-card-body p,
+        .dark-mode .about-text p { color: #9ca3af; }
+        .dark-mode .about-quote { background: #1f2937; }
+        .dark-mode .highlight-box { background: #1f2937 !important; color: #e5e7eb; }
+        .dark-mode .prod-card-body h4 { color: #f3f4f6; }
+    </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ──────────────────────────────────────────────────────── -->
+<nav>
+    <div class="nav-container">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 512 512"><path d="M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.7-33.3-14.3-70.1 10.2-84.1s59.7 .9 78.7 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54.2-47.3 78.7-33.3s29.1 51.7 10.2 84.1s-54.2 47.3-78.7 33.3zM310.2 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z"/></svg>
+            </div>
+            <span class="logo-name">Loving Homes</span>
+        </a>
+
+        <div class="menu-links">
+            <a href="#">Home</a>
+            <a href="#about">About</a>
+            <a href="#facilities">Facilities</a>
+            <a href="#products">Products</a>
+            <a href="#packages">Packages</a>
+            <a href="#contact" class="nav-cta">Book Now</a>
+            <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dark</button>
+        </div>
+
+        <div class="mobile-controls">
+            <label for="menu-toggle" class="mobile-hamburger">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+            </label>
+            <input type="checkbox" id="menu-toggle">
+            <div class="mobile-menu-list">
+                <a href="#">Home</a>
+                <a href="#about">About</a>
+                <a href="#facilities">Facilities</a>
+                <a href="#products">Products</a>
+                <a href="#packages">Packages</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────────────── -->
+<div class="hero">
+    <img src="Image/1HP.jpg" class="hero-image" alt="Happy Dog">
+    <div class="hero-content">
+        <div class="hero-eyebrow">Premium Pet Boarding</div>
+        <h1>Where Every Dog Finds Their <em>Happy Place</em></h1>
+        <p class="hero-p">Luxury boarding, grooming & unforgettable stays — because your dog deserves the best.</p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+                Book a Stay
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#about" class="btn-ghost">Learn More</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-num">500+</span>
+                <span class="hero-stat-label">Happy Dogs</span>
+            </div>
+            <div class="hero-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">9</span>
+                <span class="hero-stat-label">Facilities</span>
+            </div>
+            <div class="hero-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">24/7</span>
+                <span class="hero-stat-label">Vet Care</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── ABOUT ───────────────────────────────────────────────────────────── -->
+<div id="about" class="section about-section">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image-wrap">
+                <img src="Image/1HP.jpg" alt="About Loving Homes">
+                <div class="about-badge">
+                    In Loving Homes
+                    <span>We Treat like a  Family</span>
+                </div>
+            </div>
+            <div class="about-text">
+                <div class="tag-pill">Our Story</div>
+                <h2 class="section-title">A Home Away From Home</h2>
+                <p>Welcome to <strong>Loving Homes</strong>, where every dog feels truly at home. We provide a loving, fun, and safe environment for all dogs — because they're not just pets, they're family.</p>
+                <p>Our dedicated team treats every guest with the care and attention they deserve — from comfortable heated rooms and fun activities to healthy meals and round-the-clock support.</p>
+                <div class="about-quote highlight-box">"At Loving Homes, tails never stop wagging."</div>
+                <div class="about-features">
+                    <div class="about-feat">Family-style care</div>
+                    <div class="about-feat">24h Vet on call</div>
+                    <div class="about-feat">Daily photo updates</div>
+                    <div class="about-feat">Premium facilities</div>
+                    <div class="about-feat">Certified staff</div>
+                    <div class="about-feat">Pick-up & drop-off</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── FACILITIES ──────────────────────────────────────────────────────── -->
+<div id="facilities" class="section facilities-section">
+    <div class="container">
+        <div class="facilities-header">
+            <div>
+                <div class="tag-pill">What We Offer</div>
+                <h2 class="section-title">World-Class Facilities</h2>
+            </div>
+            <p class="section-sub">Every service designed with your dog's happiness and comfort in mind.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="Image/2Grooming.jpg" class="fac-card-img" alt="Grooming Spa"></div>
+                <div class="fac-card-body">
+                    <h3>Grooming Spa</h3>
+                    <p>Expert styling, bathing & pampering for every breed and size.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="Image/3LuxuarRoom.jpg" class="fac-card-img" alt="Luxury Rooms"></div>
+                <div class="fac-card-body">
+                    <h3>Luxury Rooms</h3>
+                    <p>Climate-controlled suites with comfy beds and a personal TV.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="image/4Chauffeuer.jpg" class="fac-card-img" alt="Chauffeur"></div>
+                <div class="fac-card-body">
+                    <h3>Chauffeur Service</h3>
+                    <p>Stress-free collection and return service right to your door.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="Image/5Outdoor.jpg" class="fac-card-img" alt="Outdoor Play"></div>
+                <div class="fac-card-body">
+                    <h3>Outdoor Play</h3>
+                    <p>Fully secured paddocks where dogs can run, explore and socialise.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="Image/6Vet.jpg" class="fac-card-img" alt="24h Vet"></div>
+                <div class="fac-card-body">
+                    <h3>24h Vet Care</h3>
+                    <p>Professional veterinary services on-call around the clock.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="Image/22PetWatch.jpg" class="fac-card-img" alt="Pet Watch"></div>
+                <div class="fac-card-body">
+                    <h3>Pet Watch</h3>
+                    <p>Constant supervision ensuring your pet's safety at all times.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="Image/23WoodWalking.jpg" class="fac-card-img" alt="Woodland Walks"></div>
+                <div class="fac-card-body">
+                    <h3>Woodland Walks</h3>
+                    <p>Guided nature trails for curious minds and adventurous paws.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="Image/24PrivateGrassArea.jpg" class="fac-card-img" alt="Private Grass"></div>
+                <div class="fac-card-body">
+                    <h3>Private Grass Areas</h3>
+                    <p>Dedicated open spaces for your dog to run and play freely.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="fac-card">
+                <div class="fac-card-img-wrap"><img src="Image/25indoorplaybarn.jpg" class="fac-card-img" alt="Indoor Barn"></div>
+                <div class="fac-card-body">
+                    <h3>Indoor Play Barn</h3>
+                    <p>Fully equipped indoor play zone — fun regardless of the weather.</p>
+                    <a href="#contact" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── PRODUCTS ────────────────────────────────────────────────────────── -->
+<div id="products" class="section products-section">
+    <div class="container">
+        <div class="products-header">
+            <div class="tag-pill">Shop</div>
+            <h2 class="section-title">Curated Products</h2>
+            <p class="section-sub">Hand-picked essentials to keep your dog happy, healthy and stylish.</p>
+        </div>
+        <div class="products-grid">
+            <div class="prod-card">
+                <div class="prod-card-img-wrap"><img src="Image/7DogBed.jpg" alt="Dog Bed"></div>
+                <div class="prod-card-body">
+                    <h4>Dog Bed</h4>
+                    <p class="prod-price">450 EGP</p>
+                    <a href="#contact" class="btn-cart">Add to Cart</a>
+                </div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-card-img-wrap"><img src="Image/8DogCollar.jpg" alt="Collar"></div>
+                <div class="prod-card-body">
+                    <h4>Collar</h4>
+                    <p class="prod-price">150 EGP</p>
+                    <a href="#contact" class="btn-cart">Add to Cart</a>
+                </div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-card-img-wrap"><img src="Image/9DogToys.jpg" alt="Toy"></div>
+                <div class="prod-card-body">
+                    <h4>Toy</h4>
+                    <p class="prod-price">50 EGP / 1</p>
+                    <a href="#contact" class="btn-cart">Add to Cart</a>
+                </div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-card-img-wrap"><img src="Image/10DogDryFood.jpg" alt="Dry Food"></div>
+                <div class="prod-card-body">
+                    <h4>Dry Food</h4>
+                    <p class="prod-price">150 EGP</p>
+                    <a href="#contact" class="btn-cart">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── PACKAGES ────────────────────────────────────────────────────────── -->
+<div id="packages" class="section packages-section">
+    <div class="container">
+        <div class="packages-header">
+            <div class="tag-pill" style="background: rgba(20,184,166,.15); color: var(--teal-light);">Pricing</div>
+            <h2 class="section-title">Choose Your Package</h2>
+            <p class="section-sub">Flexible plans for every dog and every budget.</p>
+        </div>
+        <div class="packages-grid">
+            <!-- Popular -->
+            <div class="pkg-card popular">
+                <div class="pkg-popular-tag">⭐ Most Popular</div>
+                <div class="pkg-card-img-wrap"><img src="Image/11PremiumPack.jpg" alt="Premium"></div>
+                <div class="pkg-card-body">
+                    <h3>Premium</h3>
+                    <div class="pkg-price">140 EGP <small>/ night</small></div>
+                    <ul class="pkg-list">
+                        <li>4 Walks per day</li>
+                        <li>Private grass area</li>
+                        <li>Daily updates & photos</li>
+                        <li>Treats (as agreed)</li>
+                    </ul>
+                    <a href="#contact" class="btn-order">Book Premium</a>
+                </div>
+            </div>
+            <!-- Classic -->
+            <div class="pkg-card">
+                <div class="pkg-card-img-wrap"><img src="Image/12ClassicPack.jpg" alt="Classic"></div>
+                <div class="pkg-card-body">
+                    <h3>Classic</h3>
+                    <div class="pkg-price">100 EGP <small>/ night</small></div>
+                    <ul class="pkg-list">
+                        <li>3 Walks / activities per day</li>
+                        <li>Indoor Play Barn</li>
+                        <li>Zen zone access</li>
+                        <li>Grooming session</li>
+                    </ul>
+                    <a href="#contact" class="btn-order">Book Classic</a>
+                </div>
+            </div>
+            <!-- Day Care -->
+            <div class="pkg-card">
+                <div class="pkg-card-img-wrap"><img src="Image/13DayCarePack.jpg" alt="Day Care"></div>
+                <div class="pkg-card-body">
+                    <h3>Day Care</h3>
+                    <div class="pkg-price">70 EGP <small>/ day</small></div>
+                    <ul class="pkg-list">
+                        <li>2 Walks per day</li>
+                        <li>External play area</li>
+                        <li>Agility track</li>
+                        <li>Sand digging zone</li>
+                    </ul>
+                    <a href="#contact" class="btn-order">Book Day Care</a>
+                </div>
+            </div>
+            <!-- Custom -->
+            <div class="pkg-card">
+                <div class="pkg-card-img-wrap"><img src="Image/21CustomPackage.jpg" alt="Custom"></div>
+                <div class="pkg-card-body">
+                    <h3>Custom Package</h3>
+                    <div class="pkg-price" style="font-size: 1.4rem;">Tailored <small>for you</small></div>
+                    <p>Available for longer stays or dogs with extra needs. We'll build a plan together.</p>
+                    <p>Reach out and we'll craft the perfect experience for your pup.</p>
+                    <a href="#contact" class="btn-order" style="margin-top: 24px;">Get Custom Plan</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── CONTACT ─────────────────────────────────────────────────────────── -->
+<div id="signup" class="section contact-section">
+    <div class="container">
+        <div class="contact-inner">
+            <div class="tag-pill" style="background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);">Get in Touch</div>
+            <h2 class="section-title">Start Your Journey With Us</h2>
+            <p class="section-sub">Ready to give your dog an unforgettable stay? Fill in the form and we'll get back to you shortly.</p>
+
+            <form class="contact-form">
+                <div class="form-row">
+                    <label class="form-label">Name</label>
+                    <input required type="text" class="form-input" placeholder="Your full name">
+                </div>
+                <div class="form-row">
+                    <label class="form-label">Phone</label>
+                    <input required type="tel" class="form-input" placeholder="+20 xxxxxxxxxx">
+                </div>
+                <div class="form-row">
+                    <label class="form-label">Email</label>
+                    <input required type="email" class="form-input" placeholder="you@example.com">
+                </div>
+                <div class="form-row">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-input textarea" placeholder="Tell us about your dog..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">Send Message →</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────────────── -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 512 512" style="width:22px;height:22px;fill:white"><path d="M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.7-33.3-14.3-70.1 10.2-84.1s59.7 .9 78.7 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54.2-47.3 78.7-33.3s29.1 51.7 10.2 84.1s-54.2 47.3-78.7 33.3zM310.2 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z"/></svg>
+                    </div>
+                </div>
+                <span class="logo-name">Loving Homes</span>
+                <p>Premium dog boarding & grooming where every tail wags with joy.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Get in Touch</h4>
+                <div class="footer-contact-item">
+                    <img src="Image/17Email.jpg" alt="Email">
+                    <p>LovingHomes@gmail.com</p>
+                </div>
+                <div class="footer-contact-item">
+                    <img src="Image/19Phone.jpg" alt="Phone">
+                    <p>Call: 019876</p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-row">
+                    <img src="Image/14IG.jpg" alt="Instagram">
+                    <img src="Image/15LinkedIN.jpg" alt="LinkedIn">
+                    <img src="Image/16FB.jpg" alt="Facebook">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2024 Loving Homes — All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const btn = document.querySelector('.dark-toggle');
+        btn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Light' : '🌙 Dark';
+    }
+</script>
+</body>
+</html>
